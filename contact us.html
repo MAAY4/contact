@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التسجيل - فريق MAAY DEVELOPERS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f5f7fa"/><path d="M0 0L100 100M100 0L0 100" stroke="%23e1e5eb" stroke-width="1"/></svg>');
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #4a6491;
+            box-shadow: 0 0 0 2px rgba(74, 100, 145, 0.2);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .message {
+            display: none;
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            background-color: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+        
+        .countdown {
+            font-weight: bold;
+            color: #155724;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">MAAY DEVELOPERS</div>
+        </div>
+        
+        <div class="form-container">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="fullName">الاسم الثلاثي <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="أدخل اسمك الثلاثي">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم التليفون <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">الرسالة <span class="required">*</span></label>
+                    <textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">إرسال التسجيل</span>
+                    <span id="btnLoading" style="display: none;">جاري الإرسال...</span>
+                </button>
+                
+                <div class="message success" id="successMessage">
+                    <p>تم إرسال نموذج التسجيل بنجاح!</p>
+                    <p>سيتم توجيهك إلى موقعنا خلال <span class="countdown" id="countdown">3</span> ثوانٍ</p>
+                </div>
+                
+                <div class="message error" id="errorMessage">
+                    <p id="errorText">حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.</p>
+                </div>
+                
+                <div class="message loading" id="loadingMessage">
+                    <p>جاري إرسال البيانات...</p>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            © 2024 MAAY DEVELOPERS. جميع الحقوق محفوظة.
+        </div>
+    </div>
+
+    <!-- إضافة مكتبة EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // تهيئة EmailJS
+        (function() {
+            // استبدل هذه القيم بمعلومات حسابك في EmailJS
+            emailjs.init("s95mWzUEHM_xNQN7Q"); // Public Key من EmailJS
+        })();
+        
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // إظهار رسالة التحميل وإخفاء الآخرين
+            showMessage('loading');
+            disableForm(true);
+            
+            // جمع البيانات من النموذج
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+                submissionDate: new Date().toLocaleString('ar-EG')
+            };
+            
+            // إرسال البيانات عبر EmailJS
+            emailjs.send(
+                'service_0okf8y9', // Service ID من EmailJS
+                'template_zp8zvh7', // Template ID من EmailJS
+                formData
+            )
+            .then(function(response) {
+                console.log('SUCCESS!', response.status, response.text);
+                showMessage('success');
+                startCountdown();
+                
+                // إعادة تعيين النموذج بعد 2 ثانية
+                setTimeout(() => {
+                    document.getElementById('registrationForm').reset();
+                }, 2000);
+            })
+            .catch(function(error) {
+                console.log('FAILED...', error);
+                document.getElementById('errorText').textContent = 
+                    'حدث خطأ أثناء الإرسال: ' + (error.text || 'يرجى المحاولة مرة أخرى');
+                showMessage('error');
+            })
+            .finally(function() {
+                disableForm(false);
+            });
+        });
+        
+        function showMessage(type) {
+            // إخفاء جميع الرسائل أولاً
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('loadingMessage').style.display = 'none';
+            
+            // إظهار الرسالة المطلوبة
+            if (type === 'success') {
+                document.getElementById('successMessage').style.display = 'block';
+            } else if (type === 'error') {
+                document.getElementById('errorMessage').style.display = 'block';
+            } else if (type === 'loading') {
+                document.getElementById('loadingMessage').style.display = 'block';
+            }
+        }
+        
+        function disableForm(disabled) {
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoading = document.getElementById('btnLoading');
+            
+            if (disabled) {
+                submitBtn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline';
+            } else {
+                submitBtn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+            }
+        }
+        
+        function startCountdown() {
+            let countdown = 3;
+            const countdownElement = document.getElementById('countdown');
+            const countdownInterval = setInterval(function() {
+                countdown--;
+                countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    
+                    window.location.href = 'https://maaydevelopers.com/'; 
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
